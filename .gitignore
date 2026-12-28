@@ -1,0 +1,16 @@
+# Ride logs contain GPS positions: never upload them
+*.csv
+*.CSV
+
+# KiCad local files and backups
+*-backups/
+*.kicad_prl
+fp-info-cache
+~*.lck
+*.bak
+_autosave-*
+
+# Python and system files
+__pycache__/
+.DS_Store
+Thumbs.db
