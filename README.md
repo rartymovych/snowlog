@@ -4,11 +4,11 @@
 
 ![Status](https://img.shields.io/badge/V1.0-working-brightgreen) ![Board](https://img.shields.io/badge/PCB-KiCad-blue) ![MCU](https://img.shields.io/badge/MCU-Raspberry%20Pi%20Pico%202-c51a4a) ![Firmware](https://img.shields.io/badge/firmware-MicroPython-yellow)
 
-| Front | Back |
-|---|---|
-| ![Front of the SNOWLOG board, 3D view](docs/board-front.png) | ![Back of the board, with snowboarder artwork and a QR code](docs/board-back.png) |
+![SNOWLOG with the lid off, showing the circuit board inside its orange case](docs/logger-open.jpg)
 
-*3D views from KiCad. The GPS, motion sensor and SD card modules are soldered onto the three rows of pins.*
+| In hand | Closed |
+|---|---|
+| ![The open logger resting in a hand](docs/logger-in-hand.jpg) | ![The closed orange case, with the GPS antenna showing through its window](docs/logger-closed.jpg) |
 
 ## How it fits together
 
@@ -31,6 +31,14 @@ flowchart LR
 | Adafruit Ultimate GPS | Position, speed, altitude and time |
 | MCP73831 circuit | Charges the battery, built from individual parts on the board |
 | 3D-printed PETG case | Protects the board and battery |
+
+![The assembled board from above, with every part labeled](docs/logger-inside.jpg)
+
+### The board
+
+![Two bare boards, front and back. The back has snowboarder artwork and a QR code](docs/bare-boards.jpg)
+
+*Front and back before any parts were soldered on. The QR code opens this page.*
 
 ### Schematic
 
