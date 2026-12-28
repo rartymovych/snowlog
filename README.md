@@ -4,6 +4,12 @@
 
 ![Status](https://img.shields.io/badge/V1.0-working-brightgreen) ![Board](https://img.shields.io/badge/PCB-KiCad-blue) ![MCU](https://img.shields.io/badge/MCU-Raspberry%20Pi%20Pico%202-c51a4a) ![Firmware](https://img.shields.io/badge/firmware-MicroPython-yellow)
 
+| Front | Back |
+|---|---|
+| ![Front of the SNOWLOG board, 3D view](docs/board-front.png) | ![Back of the board, with snowboarder artwork and a QR code](docs/board-back.png) |
+
+*3D views from KiCad. The GPS, motion sensor and SD card modules are soldered onto the three rows of pins.*
+
 ## How it fits together
 
 ```mermaid
@@ -25,6 +31,18 @@ flowchart LR
 | Adafruit Ultimate GPS | Position, speed, altitude and time |
 | MCP73831 circuit | Charges the battery, built from individual parts on the board |
 | 3D-printed PETG case | Protects the board and battery |
+
+### Schematic
+
+![Schematic](docs/schematic.png)
+
+[Open as a PDF](hardware/schematic.pdf)
+
+### Case
+
+![3D view of the case and lid](docs/case.png)
+
+A two-part case with openings for the SD card, both USB ports, the power switch and the GPS antenna. It measures 84 x 76 x 27.5 mm closed and is held together with four M2.5 screws.
 
 ## The bug that made it better
 
@@ -53,6 +71,22 @@ t_ms, ax, ay, az, gx, gy, gz, utc, lat, lon, speed, alt, sats, fix, course, hdop
 ```
 
 After the first GPS fix, the file is renamed with the UTC date and time.
+
+## What's in this repo
+
+```
+hardware/          KiCad project and schematic PDF
+hardware/gerbers/  files for having the board made
+firmware/          main.py, the logger code
+case/              case and lid, ready to 3D print
+docs/              pictures used on this page
+```
+
+## Running it
+
+1. Install MicroPython on the Raspberry Pi Pico 2.
+2. Copy `firmware/main.py` to the Pico, and MicroPython's `sdcard` library to its `/lib` folder.
+3. Put in a FAT32 microSD card (32 GB or smaller) and switch it on. The Pico's light blinks once a second while it's logging.
 
 ## How it was built
 
